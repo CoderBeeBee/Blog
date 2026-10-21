@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FocusEvent, type InputEvent } from 'react'
 import type { SearchProps } from '../../../types/types'
 import styles from './SearchContainer.module.scss'
 import CloseButton from '../../atoms/CloseButton/CloseButton'
@@ -80,7 +80,7 @@ const SearchContainer = ({ isOpen }: SearchProps) => {
 		}, 1000)
 	}
 
-	const searchInput = (e: FormEvent<HTMLInputElement>) => {
+	const searchInput = (e: InputEvent<HTMLInputElement>) => {
 		const target = e.target as HTMLInputElement
 
 		setValue(target.value.trim())
@@ -104,7 +104,7 @@ const SearchContainer = ({ isOpen }: SearchProps) => {
 		searchListRef.current?.classList.remove(styles.height)
 	}
 
-	const searchFocus = (e: FormEvent<HTMLInputElement>) => {
+	const searchFocus = (e: FocusEvent<HTMLInputElement>) => {
 		const target = e.target as HTMLInputElement
 		const query = target.value.trim()
 		if (query === ' ') return
